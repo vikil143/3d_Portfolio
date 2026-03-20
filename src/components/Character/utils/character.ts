@@ -42,6 +42,15 @@ const setCharacter = (
                     const newMat = (mesh.material as THREE.Material).clone() as THREE.MeshStandardMaterial;
                     newMat.color = new THREE.Color("#000000");
                     mesh.material = newMat;
+                  } else if (mesh.name === "screenlight") {
+                    const newMat = new THREE.MeshStandardMaterial({
+                      color: new THREE.Color("#f3f0e8"),
+                      emissive: new THREE.Color("#f3f0e8"),
+                      emissiveIntensity: 1.4,
+                      transparent: true,
+                      opacity: 0.95,
+                    });
+                    mesh.material = newMat;
                   }
                 }
 
